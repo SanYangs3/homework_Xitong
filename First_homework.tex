@@ -1,0 +1,502 @@
+\documentclass{ctexart}
+\title{系统开发工具基础第一次实验报告}
+\author{欧阳智雯 23030021055}
+\date{\today}
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{figures/}}
+\bibliographystyle{plain}
+\usepackage{xltxtra}
+\ctexset{
+	section={
+		%format用于设置章节标题全局格式，作用域为标题和编号
+		%字号为小三，字体为黑体，左对齐
+		%+号表示在原有格式下附加格式命令
+		format+ = \zihao{-3} \heiti \raggedright,
+		%name用于设置章节编号前后的词语
+		%前、后词语用英文状态下,分开
+		%如果没有前或后词语可以不填
+		name = {,、},
+		%number用于设置章节编号数字输出格式
+		%输出section编号为中文
+		number = \chinese{section},
+		%beforeskip用于设置章节标题前的垂直间距
+		%ex为当前字号下字母x的高度
+		%基础高度为1.0ex，可以伸展到1.2ex，也可以收缩到0.8ex
+		beforeskip = 1.0ex plus 0.2ex minus .2ex,
+		%afterskip用于设置章节标题后的垂直间距
+		afterskip = 1.0ex plus 0.2ex minus .2ex,
+		%aftername用于控制编号和标题之间的格式
+		%\hspace用于增加水平间距
+		aftername = \hspace{0pt}
+	},
+	subsection={
+		format+ = \zihao{4} \kaishu \raggedright,
+		%仅输出subsection编号且为中文
+		number = \chinese{subsection},
+		name = {（,）},
+		beforeskip = 1.0ex plus 0.2ex minus .2ex,
+		afterskip = 1.0ex plus 0.2ex minus .2ex,
+		aftername = \hspace{0pt}
+	},
+	subsubsection={
+		%设置对齐方式为居中对齐
+		format+ = \zihao{-4} \fangsong \centering,
+		%仅输出subsubsection编号，格式为阿拉伯数字，打字机字体
+		number = \ttfamily\arabic{subsubsection},
+		name = {,.},
+		beforeskip = 1.0ex plus 0.2ex minus .2ex,
+		afterskip = 1.0ex plus 0.2ex minus .2ex,
+		aftername = \hspace{0pt}
+	}
+}
+\begin{document}
+	\maketitle
+	\tableofcontents
+	\newpage
+	\section{实验目的}
+	1.学习Git
+	
+	目标：掌握常用指令，理解版本控制原理，并能在日常学习与项目中应用。
+实现路径：通过课程材料建立对仓库、分支、提交、合并、冲突、远程协作等的认识，熟练执行初始化、克隆、状态检查、添加、提交、查看历史、分支管理、合并与回滚、拉取与推送等操作。
+	
+	2.学习LaTeX编辑文档
+	
+	能熟练使用 LaTeX 进行排版，独立撰写并生成实验报告。
+	\section{实验内容}
+	\subsection{Git}
+	\subsubsection{创建本地空仓库}
+	创建本地仓库的条件是需要一个空目录，然后在空目录中初始化你的项目
+	
+	如我想创建一个名为“test”的空项目:
+	
+	1.创建目录
+	\begin{figure}[H]
+		\centering
+		\includegraphics{mkdir}
+		\caption{mkdir}
+	\end{figure}
+	
+	2.进入目录
+	\begin{figure}[H]
+		\centering
+		\includegraphics{cd}
+		\caption{cd}
+	\end{figure}
+	
+	3.使用git init初始化当前仓库
+	\begin{figure}[H]
+		\centering
+		\includegraphics{init}
+		\caption{git init}
+	\end{figure}
+	初始化后会生成git的配置文件目录，普通的"ls"命令是看不到的，我们需要使用ls -ah查看隐藏目录
+        \begin{figure}[H]
+		\centering
+		\includegraphics{ls -ah}
+		\caption{ls -ah}
+	\end{figure}
+        进入目录后可以看到它的相关配置文件
+    
+	\subsubsection{添加和提交文件}
+	首先我们要知道Git的本地数据管理分为三个区域，分别是工作区，暂存区和本地仓库，而文件只有被放进暂存区才能通过git commit添加进仓库
+
+        1.git add 该命令用于将用于将文件添加到暂存区
+	
+	git add 文件名+文件类型,下图就是把try.c假如到暂存区
+        \begin{figure}[H]
+		\centering
+		\includegraphics{git add}
+		\caption{git add}
+	\end{figure}
+	
+	2.git commit/git commit -m
+	
+	git commit -m 描述 ，-m后面的内容是提交的信息用于描述这次提交的目的或内容
+
+        图中操作就算把上述加入到缓存区的try.c提交，并且加了段注解“add file try.c”方便之后知道提交此版本的意图
+    
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git commit}
+		\caption{git commit}
+	\end{figure}
+	3.git status
+	
+        用于显示当前git仓库的状态信息
+	如：工作目录和暂存区的修改情况，哪些文件已被修改但尚未暂存，哪些文件已被暂存但尚未提交，当前分支的状态和与远程分支的差异
+    
+        首先我们先进入文件修改文件内容
+    
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git status_1}
+		\caption{git status}
+	\end{figure}
+        修改后用status指令会提示修改的文件名
+    \begin{figure}[H]
+		\centering
+		\includegraphics{git status_2}
+		\caption{git status}
+	\end{figure}
+        如果是新增加文件到缓存区，如图中的try2.c
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git status_3}
+		\caption{git status}
+	\end{figure}
+        如果再将文件commit提交，则会显示如图绿色try2.c
+       \begin{figure}[H]
+		\centering
+		\includegraphics{git status_4}
+		\caption{git status}
+	\end{figure}
+	
+	\subsubsection{查看提交历史}
+
+	1.git log 是一个用于查看 Git 仓库提交历史的命令。运行它会列出所有的提交记录，从最新的提交开始，显示每个提交的哈希值、作者、日期和提交信息
+	\begin{figure}[H]
+		\centering
+		\includegraphics{log}
+		\caption{git log}
+	\end{figure}
+	2.下图则是在提交过不同文件后得到的，会显示所有的提交历史
+        \begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.5]{log_1}
+		\caption{git log}
+	\end{figure}
+        3.git log xxx.c 则是可以查看特定文件的提交历史（在退回后）
+        \begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.5]{log_2}
+		\caption{git log}
+	\end{figure}
+    
+	\subsubsection{查看总提交历史}
+	git reflog可以查看当前版本库的提交历史，凡是对仓库版本进行迭代的都会出现在这个里面，包括你回滚版本都会出现在这个历史中
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{git reflog}
+		\caption{git reflog}
+	\end{figure}
+	
+	
+	\subsubsection{删除文件}
+	git rm 文件 
+	
+	该命令把文件从工作区和暂存区同时删除，要注意提交，否则删除的文件在版本库中还是存在的，在这里我们删除file1.txt
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{git remove}
+		\caption{删除文件}
+	\end{figure}
+
+    \subsubsection{分支创建融合删除}
+	
+	使用git checkout -b参数来创建一个分支，创建完成分支后会自动切换过去,然后我们在使用branch来查看当前属于哪个分支，也就是查看HEAD的指向
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{git branch}
+		\caption{git branch}
+	\end{figure}
+	切换分支可以使用git checkout来切换，刚刚我们创建了一个分支dev并切换了过去，现在切换回Yang
+    \begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{git check}
+		\caption{git checkout}
+	\end{figure}
+	 当我们新建分支并做完工作之后，想要把分支提交至master，只需要切换到master仓库，并执行git merge 分支名就可以了
+     \begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{git merge}
+		\caption{git merge}
+	\end{figure}
+	
+	\subsubsection{回退删除文件和合并分支}
+	首先使用git rm删除一个文件
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{git rm}
+		\caption{用git rm删除文件}
+	\end{figure}
+	在使用git reset重置所有缓存区操作
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git reset_5}
+		\caption{重置}
+	\end{figure}
+	重置完成之后在使用git checkout命令将文件取消操作
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git checkout_1}
+		\caption{取消操作}
+	\end{figure}
+	
+	\subsubsection{回退版本}
+	新建文件text.txt，并将其上传到缓冲区,同时提交
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{222}
+		\caption{新建}
+	\end{figure}
+	
+	提交后用git log查看历史test.txt的提交状态，发现仅此一次提交,使用git reset指令重新把test文件退回
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git reset_1}
+		\caption{git reset}
+	\end{figure}
+	
+	修改text本身内容并且再次提交，再次查看git log发现text本身已经获得新的提交历史
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.9]{git reset_2}
+		\caption{git reset}
+	\end{figure}
+
+    \subsubsection{将本地仓库与远程仓库连接起来}
+	
+	首先我们在GitHub上创建一个仓库
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.3]{git_5}
+		\caption{创建仓库}
+	\end{figure}
+	然后使用git remote add origin HTTPS/SSH，在此，我使用的是SSH
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git_remote}
+		\caption{复制地址}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics{14}
+		\caption{连接}
+	\end{figure}
+
+    \subsubsection{将本地文件添加进远程仓库}
+	之前的仓库中，之前已经添加了四个文件
+	\begin{figure}[H]
+		\centering
+		\includegraphics{git_file}
+		\caption{显示文件和目录的名称}
+	\end{figure}
+	
+	使用git push命令将这三个文件添加进远程仓库
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{git_push}
+		\caption{添加进远程仓库}
+	\end{figure}
+	
+	然后刷新一下，就可以看到仓库中出现了这三个文件
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.5]{gitub_1}
+		\caption{仓库}
+	\end{figure}
+	
+	\subsection{LaTeX}
+	\subsubsection{LaTeX中的文章结构}
+	LaTeX中的文章分为导言区 (定义全局变量） 和   文稿区（pdf的文稿展示）
+	
+	导言区：
+	
+	\verb|\documentclass{article}|
+	
+    使用documentclass引入文档类，此外还有book类，report类，letter类
+    
+    标题：
+    
+    \verb|\title{my first article}|
+    
+    作者：
+    
+    \verb|\author{ouyangzhiwen}|
+    
+    日期：
+    
+    \verb|\date{\today}|
+	
+	还有一些宏包也都是在导言区
+	
+	正文区（包裹在document之间的内容）：
+	
+	\verb|\begin{document}|
+		
+		内容
+		
+	\verb|\end{document}|
+	
+	用begin和end输入一个环境名称，我们设定为document，注意一个latex文件只能有一个document环境
+	
+	使用\verb|\maketitle|输出整个标题
+	
+	\subsubsection{LaTeX中使用中文}
+	为了在LaTeX中使用中文，我们需要在导言区引入一个宏包\verb|\usepackage{ctex}|
+	
+	还有另一种方法，就是在导言区只写\verb|\documentclass{ctexart}|,对应的其他类为\verb|ctexbook  ctexrep|，注意没有letter对应的
+    \begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{latex_1}
+		\caption{中文}
+	\end{figure}
+	
+	\subsubsection{LaTeX中的数学公式}
+	在LaTeX中，我们使用\verb|$|符号进入数学模式，举个例子：
+	
+	我们使用\verb|$ 1 + 1 = 2 $|来输出这个简单的数学公式
+	
+	此外还有\verb|$$|符号
+	
+	要注意的是，两者的差别在于\verb|$|符号表示行内公式，不会换行，\verb|$$|符号表示行间公式，会换换行
+	
+	此外，如果我们想产生自动带编号的行间公式，就要使用equation环境
+	
+	\verb|\begin{equation}|
+		
+	\verb|\end{equation}|
+	
+	下面我使用这个环境写几个自动带编号的数学公式
+	
+	\begin{equation}
+		\sin^2 x + \cos^2 x =1
+	\end{equation}
+	
+	\begin{equation}
+		a + b = b + a
+	\end{equation}
+	
+	此外，很多数学公式的实现还需要引入amsmath这个宏包，实现方法是在导言区添加\verb|\usepackage{amsmath}|
+	
+	\subsubsection{LaTeX中的字体}
+	在latex中，一个字体有五种属性 ：
+	
+	字体编码 1.正文字体编码：OT1,T1,EU1等 2.数字字体编码:OML,OMS,OMX等
+	
+	字体族 1.罗马字体：笔画起始处有装饰 2.无衬线字体：笔画起始处无装饰 3.打字机字体：每个字符宽度相同，又称等宽字体
+	
+	字体系列 1.粗细 2.宽度
+	
+	字体形状 1.直立 2.斜体 3.伪斜体 4.小型大写
+	
+	字体大小
+	
+	这里我们主要讨论中文
+	
+	使用\verb|\songti|让后续输出的字体为宋体 
+	
+	使用\verb|\heiti| 让后续输出的字体为黑体
+	
+	使用\verb|\fangsong|让后续输出的字体为仿宋
+	
+	使用\verb|\kaishu|让后续输出的字体为楷书
+	
+	使用\verb|\texbf|让后续输出的字体为粗体
+	
+	使用\verb|\textit|让后续输出的字体为斜体
+	
+	使用\verb|\zihao{}| 来限定字体大小，括号里面填数字
+	
+	\subsubsection{LaTeX中表格的生成}
+	在LaTeX中，我们使用tabular环境来生成表格，举个例子：下面这段代码就可以生成
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8]{38}
+		\caption{表格}
+	\end{figure}
+
+	\begin{tabular}{l || c| c| c|p{1.5cm}}%两个就是双  可以用p{}指定列的宽度，当内容超过时，会自动换行
+		\hline
+		姓名 & 语文 & 数学 & 外语 & 备注 \\
+		\hline \hline
+		张三 & 87 & 100 & 93 & 优秀 \\
+		\hline
+		李四 & 75 & 64 & 52 & 补考另行通知 \\
+		\hline
+		王二 & 80 & 82 & 78 & \\ 
+		\hline
+	\end{tabular}
+	
+	这样的一个表格
+	
+	\subsubsection{LaTeX中插入图片}
+	在LaTeX中插入图片需要使用
+	\verb|\usepackage{graphicx}|这个宏包，同时插入图片需要和你的txt文件在一个文件夹下，我的图片都在figures文件夹中，那么就可以添加上
+	\verb|\graphicspath{{figures/}}|指定搜索目录
+	
+	然后在正文区使用\verb|\includegraphics{图片文件名}|就好了，也可以使用\verb|\includegraphics[缩放比例]{图片文件名}|，在[]里面加入缩放比例或者指定的长宽高
+	
+	下面是相关代码：
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.6]{39}
+		\caption{插图}
+	\end{figure}
+	
+	\subsubsection{LaTeX中创建章节和子章节}
+	在LaTeX中，创建章节一般要用到\verb|\section{}|和\verb|\subsection{}|，\verb|\subsubsection{}|下面是一个简单例子的代码：
+	
+	\verb|\section{引言}|
+	
+	\verb|\section{实验方法}|
+	
+	\verb|\section{实验结果}|
+	
+	\verb|\subsection{数据}|
+	
+	\verb|\subsection{图表}|
+	
+	\verb|\subsubsection{实验条件}|
+	
+	\verb|\subsubsection{实验过程}|
+	
+	\verb|\subsection{结果分析}|
+	
+	\verb|\section{结论}|
+	
+	\verb|\section{致谢}|
+	
+	实现效果为：
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.6]{40}
+		\caption{章节}
+	\end{figure}
+	
+	\subsubsection{LaTeX中目录的生成}
+	在LaTeX中为了自动生成目录，我们需要在正文区添加\verb|\tableofcontents|，通常，为了让目录和后面的正文内容不在同一页，我们可以加上\verb|\newpage|来实现，\verb|\newpage|的作用是另起一页
+	
+	\subsubsection{LaTeX中书写参考文献}
+	在论文的最后，我们需要书写参考文献，在知网上导出我们需要的参考文献，注意选择BibTeX格式，然后新建一个文件，复制进去，注意后缀最好是.bib，在导言区引入\verb|\bibliographystyle{plain}|宏包，然后在最后的正文区加上\verb|\nocite{*}|和\verb|\bibliography{刚才新建的后缀为.bib的文件文件名}|，这里\verb|\notice{*}|的作用是显示我们刚才创建的后缀为.bib文件里面的所以内容，也可以不使用这个命令，每次只添加某条文献，但我感觉这种方法更简单一点，下面我来导入刚才的三个文献：
+	\nocite{*}
+	\bibliography{text}
+	\subsubsection{LaTeX中一些特殊字体的书写}
+	比较常见的有：
+	
+	\verb|\TeX{}|输出\TeX{} 
+	
+	\verb|\LaTeX{}|输出\LaTeX{}
+	
+	\verb|\LaTeXe{}|输出\LaTeXe{}
+	
+	\verb|\XeLaTeX|输出 \XeLaTeX ,不过这个需要在导言区添加\verb|\xltxtra|宏包
+	
+	\verb|`|表示左单引号`
+	
+	\verb|'|表示右单引号'
+	
+	\section{心得体会}
+	通过学习Git和LaTeX，进一步丰富了自己的技能。
+    我了解到了，在我们开发中，无论做什么操作都建议使用分支，因为在团队开发中，master只有一个，合作开发里任何人都可以从master里拉取代码，拉取时master后创建分支，分支名改为你要做的操作，比如修改某某文件，修改什么什么bug，单词以下划线做分割，然后在提交一个版本,git可以很好的让你在单独的分支进行操作再提交给master;
+    而latex的标准化文档则是让我更好的明确书写规范。
+    同时，在学习过程中也遇到很多问题，但是通过上网查询和同学帮助，最后终于解决了问题。在今后的学习中，我会更加认真，继续提升自己。
+	
+	\section{相关练习、报告和代码查看链接}
+	本次报告相关练习、报告和代码均可以在https://github.com/SanYangs3/homework_Xitong/tree/main查看
+
+\end{document}
